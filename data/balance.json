@@ -1,0 +1,27 @@
+{
+  "pieces": {
+    "default": {"radius": 10, "mass": 2.0, "slide": 0.975, "speed": 1.0, "power": 1.0},
+    "K": {"radius": 11, "mass": 4.0, "slide": 0.965, "speed": 0.85, "power": 1.5},
+    "A": {"radius": 8, "mass": 1.0, "slide": 0.98, "speed": 1.15, "power": 0.7},
+    "P": {"radius": 8, "mass": 1.0, "slide": 0.98, "speed": 1.15, "power": 0.7}
+  },
+  "shot": {
+    "max_speed": 8.0,
+    "min_power": 0.15,
+    "charge_step": 0.02,
+    "aim_step": 2.0
+  },
+  "physics": {
+    "bounce": 0.9,
+    "stop": 0.05,
+    "max_move": 4.0
+  },
+  "rules": {
+    "aug_choices": 3,
+    "bonus_kills": 4
+  },
+  "input": {
+    "repeat_delay": 0.30,
+    "repeat_rate": 0.12
+  }
+}
