@@ -1,7 +1,7 @@
 """프로모션: 졸(병)·사가 상대 쪽 끝줄(반 칸 안)에 멈추면 왕으로 바뀐다. 말이 다 멈출 때마다 확인."""
 from src.augments.base import Augment
 from src.core.board import END_ROW_Y, GAP, KING, SA, JOL, TEAM_NAME
-from src.systems.physics import physics
+from src.physics import physics
 
 
 def promote(pieces, teams):

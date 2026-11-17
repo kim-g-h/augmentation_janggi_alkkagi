@@ -2,8 +2,8 @@
 import random
 
 from src.core.board import CHO, HAN, OX, OY, GAP, W, H, initial_board
-from src.entities.piece import Piece
-from src.systems.physics import count
+from src.piece import Piece
+from src.physics import count
 
 
 class Match:

@@ -7,7 +7,7 @@ from src.augments import run_after_move
 from src.core.board import CHO, HAN, TEAM_NAME, AIM_START
 from src.core.data import BALANCE
 from src.scenes import Scene
-from src.systems.physics import physics, moving
+from src.physics import physics, moving
 from src.ui import draw as ui, theme
 
 STEP_NAME = {"select": "말 고르기", "aim": "조준", "move": ""}

@@ -11,7 +11,7 @@ CHO, HAN = 0, 1
 TEAM_NAME = ("초", "한")
 
 # 말 종류 (data/balance.json의 pieces 키도 이 글자를 씀)
-KING, CHA, PO, MA, SANG, SA, JOL = "K", "R", "C", "H", "E", "A", "P"
+KING, CHA, PO, MA, SANG, SA, JOL = "K", "C", "P", "M", "S", "A", "J"
 LABEL = {
     KING: ("초", "한"), CHA: ("차", "차"), PO: ("포", "포"), MA: ("마", "마"),
     SANG: ("상", "상"), SA: ("사", "사"), JOL: ("졸", "병"),

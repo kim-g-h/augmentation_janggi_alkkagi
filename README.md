@@ -45,8 +45,8 @@ data/                자주 조절하는 값 (코드 수정 없이 여기만)
   balance.json         말 능력치, 발사·물리 값, 규칙 숫자, 입력 반복 속도
   augments.json        증강 목록 (이름·설명·숫자)
 src/core/            [고정] 하드웨어, 장기판 배치·좌표, 데이터·에셋 불러오기, 게임 루프
-src/entities/        말(Piece)
-src/systems/         물리 (이동·충돌·판 밖)
+src/piece.py         말(Piece)
+src/physics.py       물리 (이동·충돌·판 밖)
 src/augments/        증강 — 하나에 파일 하나
 src/scenes/          장면: 가위바위보 → 증강 선택 → 게임 진행 → 게임 끝
 src/ui/              색·글자 크기, 공용 그리기
@@ -55,7 +55,7 @@ src/match.py         한 판의 공유 상태 (말, 차례, 팀별 증강, 알�
 
 ## data/balance.json 값
 
-말 종류 글자: `K` 왕, `R` 차, `C` 포, `H` 마, `E` 상, `A` 사, `P` 졸. `default`는 따로 적지 않은 말(차·포·마·상)에 쓰인다.
+말 종류 글자: `K` 왕, `C` 차, `P` 포, `M` 마, `S` 상, `A` 사, `J` 졸. `default`는 따로 적지 않은 말(차·포·마·상)에 쓰인다.
 
 | 값 | 뜻 |
 |---|---|
