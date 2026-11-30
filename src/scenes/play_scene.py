@@ -72,8 +72,8 @@ class PlayScene(Scene):
         from src.scenes.over_scene import OverScene
         m = self.match
         run_after_move(m, now)
+        counts = (m.count(CHO), m.count(HAN))   # 이번 공격 결과 (턴 끝 효과가 말을 바꾸기 전)
         m.end_turn(m.turn)               # 한 턴 끝: 쏜 말이 움직이고 모든 말이 멈춘 순간
-        counts = (m.count(CHO), m.count(HAN))
         enemy = 1 - m.turn
         lost = m.shot_counts[m.turn] - counts[m.turn]
         killed = m.shot_counts[enemy] - counts[enemy]

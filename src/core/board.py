@@ -10,7 +10,7 @@ W = H = 240
 CHO, HAN = 0, 1
 TEAM_NAME = ("초", "한")
 
-# 말 종류 (data/balance.json의 pieces 키도 이 글자를 씀)
+# 말 종류 
 KING, CHA, PO, MA, SANG, SA, JOL = "K", "C", "P", "M", "S", "A", "J"
 LABEL = {
     KING: ("초", "한"), CHA: ("차", "차"), PO: ("포", "포"), MA: ("마", "마"),
@@ -50,7 +50,7 @@ def palace_lines():
 
 
 def initial_board():
-    """장기 처음 배치: {(x, y): (팀, 말)}"""
+    """첫배치: {(x, y): (팀, 말)}"""
     b = {}
     back = (CHA, MA, SANG, SA, None, SA, SANG, MA, CHA)
     for x, kind in enumerate(back):

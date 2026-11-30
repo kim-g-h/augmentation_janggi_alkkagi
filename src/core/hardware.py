@@ -1,5 +1,4 @@
-"""[고정] TFT 화면과 버튼·조이스틱. 하드웨어 라이브러리는 open_hardware() 안에서만 불러온다
-(그래서 노트북에서 시험할 때도 다른 파일들을 그대로 불러올 수 있음)."""
+"""TFT 화면과 버튼·조이스틱. 하드웨어 라이브러리는 open_hardware() 안에서만 불러온다"""
 from dataclasses import dataclass, field
 
 # 버튼 이름 → GPIO 핀 이름 (Adafruit 1.3" TFT Bonnet)

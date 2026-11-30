@@ -48,25 +48,35 @@ def octagon(cx, cy, r):
              cy + r * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
 
 
-def _drawn(team, kind, base):
-    """코드로 그린 말 (base=True면 합친 말의 받침)"""
-    r = piece_stats(kind)["radius"]
-    c = r + 2
+def _drawn(team, kind, base, r):
+    """코드로 그린 말 (base=True면 합친 말의 받침), 반지름 r"""
+    c = math.ceil(r) + 2
     img = Image.new("RGBA", (2 * c + 1, 2 * c + 1), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     ink = theme.TEAM_INK[team]
     d.polygon(octagon(c, c, r), fill=theme.MERGED_BASE if base else theme.FACE, outline=ink)
     if not base:
-        d.text((c, c + 1), LABEL[kind][team], font=font(theme.piece_font_size(r)), fill=ink, anchor="mm")
+        size = theme.piece_font_size(round(r))
+        d.text((c, c + 1), LABEL[kind][team], font=font(size), fill=ink, anchor="mm")
     return img
 
 
-def sprite(team, kind, base=False):
-    """말 그림 (RGBA, 가운데가 말의 중심)"""
-    key = (team, kind, base)
+def sprite(team, kind, base=False, r=None):
+    ##말 그림 (RGBA, 가운데가 말의 중심).
+    ##r을 주면 그 크기로 (부동의 큰 말처럼 balance.json과 다른 크기), 없으면 종류별 기본 크기
+    normal = piece_stats(kind)["radius"]
+    r = normal if r is None else r
+    key = (team, kind, base, r)
     if key not in _sprites:
         png = image(PIECE_IMAGES / f"{TEAM_FILE[team]}_{kind}.png")
-        _sprites[key] = png if png is not None else _drawn(team, kind, base)
+        if png is None:
+            _sprites[key] = _drawn(team, kind, base, r)
+        elif r == normal:
+            _sprites[key] = png
+        else:                                    # 그림 파일을 크기 비율만큼 늘이거나 줄임
+            k = r / normal
+            size = (max(1, round(png.width * k)), max(1, round(png.height * k)))
+            _sprites[key] = png.resize(size, Image.LANCZOS)
     return _sprites[key]
 
 

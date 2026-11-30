@@ -3,6 +3,6 @@
   {"id": "resist_plus", "name": "전체 저항성+", "desc": "맞을 때 무게 {mult}배", "params": {"mult": 1.3}},
   {"id": "power_plus", "name": "파워+", "desc": "내 말 미는 힘 {mult}배", "params": {"mult": 1.25}},
   {"id": "promotion", "name": "프로모션", "desc": "졸·사가 끝줄에 멈추면 왕", "params": {}},
-  {"id": "Allforone", "name": "부동", "desc": "한 턴 동안 내 모든 말을 하나로 한다", "params": {}}
+  {"id": "allforone", "name": "부동", "desc": "한 턴 동안 내 모든 말을 하나로 한다", "params": {"radius": 16}}
 ]
 

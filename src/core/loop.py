@@ -1,4 +1,4 @@
-"""[고정] 게임 루프: 진행은 1초에 60번, 그리기는 1초에 20번. 장면(Scene)을 바꿔 가며 진행한다."""
+"""게임 루프: 진행은 1초에 60번, 그리기는 1초에 20번. 장면(Scene)을 바꿔 가며 진행한다."""
 import time
 from PIL import Image, ImageDraw
 
@@ -37,7 +37,8 @@ def run(game, screen):
             now = time.monotonic()
             acc += now - prev
             prev = now
-            if acc > 0.25:          # 너무 밀리면 따라잡지 않고 버림
+            # 0.25넘게 밀리면 버림
+            if acc > 0.25:
                 acc = 0.0
             while acc >= STEP:
                 game.step(now)

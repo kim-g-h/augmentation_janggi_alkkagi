@@ -39,10 +39,10 @@ def board_image():
 
 def draw_piece(img, p):
     if len(p.parts) == 1:
-        assets.paste_center(img, assets.sprite(p.team, p.kind), p.x, p.y)
+        assets.paste_center(img, assets.sprite(p.team, p.kind, r=p.r), p.x, p.y)   # 실제 크기(p.r)대로
         return
     # 합친 말: 아래 말을 살짝 아래로 비켜서 받침처럼 깔고, 위 말을 올림
-    assets.paste_center(img, assets.sprite(p.team, p.parts[0], base=True), p.x, p.y + 3)
+    assets.paste_center(img, assets.sprite(p.team, p.parts[0], base=True, r=p.r), p.x, p.y + 3)
     assets.paste_center(img, assets.sprite(p.team, p.parts[-1]), p.x, p.y - 1)
 
 
