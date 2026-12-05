@@ -2,11 +2,13 @@
 - 뽑기(mode="draft"): 랜덤 몇 개 중 하나 (반드시 고름). 시작 때와 중간 증강은 초 → 한, 보너스는 당한 팀 하나.
   queue에 남은 (팀, 제목)이 있으면 이어서 고르고, 다 고르면 next_turn 팀 차례로 게임을 이어 간다.
   고르자마자 적용(instant)이거나, 사용형(active)이면 보유 목록(match.hand)에 넣어 둔다.
+  화면이 뜬 뒤 잠깐(input.screen_lock)은 #5를 무시하고, 고르면 "초 ○○ 획득" 알림을 잠깐(rules.pick_notice) 보여 준다.
 - 사용(mode="use"): 내 턴 말 고르기 단계에서 #5 → 보유한 사용형 증강 중 하나를 쓴다 (한 턴에 1개).
   #6이면 안 쓰고 돌아감.
 고른 증강이 말을 골라야 하면(말 합치기 등) 이어서 조이스틱으로 내 말을 고른다."""
 from src.augments import draw_options
 from src.core.board import TEAM_NAME, H
+from src.core.data import BALANCE
 from src.scenes import Scene
 from src.ui import draw as ui, theme
 
@@ -42,6 +44,9 @@ class AugmentScene(Scene):
         self.aug = None          # 고른 증강 (말을 고르는 중일 때)
         self.chosen = []         # 고른 말들
         self.cursor = None
+        self.opened = None       # 화면이 처음 뜬 시각
+        self.leave_at = None     # 뽑기: 획득 알림을 보여 주고 넘어갈 시각
+        self.note = ""           # 뽑기: 화면이 뜰 때 떠 있던 알림 (보너스·승급). 목록이 알림을 가리니 제목 아래에 보여 줌
 
     @property
     def state(self):
@@ -51,9 +56,26 @@ class AugmentScene(Scene):
 
     @property
     def show_notice(self):
-        return self.aug is not None      # 증강 목록 위에는 알림을 띄우지 않음
+        # 증강 목록 위에는 알림을 띄우지 않음 (고른 뒤 획득 알림만)
+        return self.aug is not None or self.leave_at is not None
+
+    def leave(self, now):
+        """뽑기에서 고른 뒤: 획득 알림을 잠깐 보여 주고 다음으로"""
+        wait = BALANCE["rules"]["pick_notice"]
+        if wait <= 0:
+            return self.finish()
+        self.leave_at = now + wait
+        return None
 
     def update(self, inp, now):
+        if self.opened is None:
+            self.opened = now
+            if self.mode == "draft" and now < self.match.notice_until:
+                self.note = self.match.notice
+        if self.leave_at is not None:
+            return self.finish() if now >= self.leave_at else None
+        if self.mode == "draft" and now - self.opened < BALANCE["input"]["screen_lock"]:
+            return None      # 말이 멈추는 순간 누른 #5로 모르고 골라지지 않게 잠깐 입력을 무시
         if self.aug is None:
             for dx, dy in inp.taps:
                 if dy:
@@ -64,15 +86,17 @@ class AugmentScene(Scene):
                 aug = self.options[self.pick]
                 if self.mode == "draft":
                     self.match.owned[self.team].append(aug.id)
+                    self.match.say(f"{TEAM_NAME[self.team]} {aug.name} 획득", now,
+                                   BALANCE["rules"]["pick_notice"])
                     if aug.timing == "active":
                         self.match.hand[self.team].append(aug)
-                        return self.finish()
+                        return self.leave(now)
                 if aug.pick_count:
                     self.aug, self.chosen = aug, []
                     self.cursor = self.match.first_piece(self.team)
                 else:
                     aug.on_pick(self.match, self.team)
-                    return self.finish(aug)
+                    return self.leave(now) if self.mode == "draft" else self.finish(aug)
         else:
             for dx, dy in inp.taps:
                 self.cursor = self.match.neighbor(self.cursor, self.team, dx, dy)
@@ -105,13 +129,18 @@ class AugmentScene(Scene):
             use = self.mode == "use"
             ui.hud(draw, "증강 사용" if use else "증강 선택", theme.WHITE)
             n = len(self.options)
-            top = (H - (n * 38 + 66)) // 2
-            ui.panel(draw, (16, top, 224, top + n * 38 + 66))
+            extra = 16 if self.note else 0       # 보너스·승급 알림 한 줄
+            height = n * 38 + 66 + extra
+            top = (H - height) // 2
+            ui.panel(draw, (16, top, 224, top + height))
             if use:
                 title = f"{TEAM_NAME[self.team]} 보유 증강"
             else:
                 title = f"{TEAM_NAME[self.team]} {self.title}"
             ui.center_text(draw, top + 16, title, big, ink)
+            if self.note:
+                ui.center_text(draw, top + 33, self.note, small, theme.YELLOW)
+            top += extra
             for i, aug in enumerate(self.options):
                 y0 = top + 32 + i * 38
                 ui.item_box(draw, (28, y0, 212, y0 + 34), i == self.pick)

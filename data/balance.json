@@ -23,10 +23,12 @@
     "aug_choices": 3,
     "bonus_kills": 4,
     "mid_aug_rounds": 4,
-    "king_power": 1.05
+    "king_power": 1.05,
+    "pick_notice": 1.0
   },
   "input": {
     "repeat_delay": 0.30,
-    "repeat_rate": 0.12
+    "repeat_rate": 0.12,
+    "screen_lock": 0.5
   }
 }

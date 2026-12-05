@@ -1,6 +1,7 @@
 from src.augments.base import Augment
 from src.core.board import KING, OX, OY, GAP, initial_board
 from src.piece import Piece
+from src.physics import separate
 
 def king_spot(team):
     for(x,y), (t, kind) in initial_board().items():
@@ -24,6 +25,7 @@ class Allforone(Augment):
         big.m = sum(p.m for p in mine)
         big.r = self.params["radius"]
         match.pieces.append(big)
+        separate(match.pieces)          # 왕 자리에 있던 말과 겹치면 떼어 놓기
 
         def scatter(m):
             if not big.alive: 
@@ -32,6 +34,7 @@ class Allforone(Augment):
             for p, px, py in saved:
                 p.x, p.y,p.vx, p.vy = px, py, 0.0, 0.0
                 p.alive = True
+            separate(m.pieces)          # 원래 자리에 다른 말이 와 있으면 떼어 놓기
             
         
         

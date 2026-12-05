@@ -28,6 +28,11 @@ class Match:
     def count(self, team):
         return count(self.pieces, team)
 
+    @property
+    def round(self):
+        """지금 몇 라운드째인지 (1라운드 = 두 팀이 한 번씩 쏨)"""
+        return self.turn_count // 2 + 1
+
     def add_effect(self, team, turns, side, on_end):
         """team이 건 효과를 turns턴 동안 유지하고, 끝나는 순간 on_end(match)를 실행.
         side="own"이면 team의 턴만, "enemy"면 상대 팀의 턴만 센다.

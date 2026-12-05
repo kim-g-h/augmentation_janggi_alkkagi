@@ -124,18 +124,19 @@ class PlayScene(Scene):
             draw.line(pts, fill=theme.AIM_LINE, width=2)
         ui.hud(draw, f"{TEAM_NAME[m.turn]} {STEP_NAME[self.phase]}", theme.HUD_INK[m.turn])
         ui.score(draw, m)                # 남은 말 + 왕 보너스 왕관
+        draw.text((238, 1), f"R{m.round}", font=ui.hud_font(), fill=theme.GRAY, anchor="ra")   # 라운드
         if self.phase == "select":
             n = len(m.usable_hand(m.turn))
             if n:
                 ui.hud(draw, f"#5 증강 {n}", theme.GRAY, x=150)
         if self.phase == "aim":
-            draw.rectangle((150, 2, 234, 9), outline=theme.GRAY)
+            draw.rectangle((150, 2, 214, 9), outline=theme.GRAY)
             if self.power > 0:
-                draw.rectangle((151, 3, 151 + int(82 * self.power), 8), fill=theme.POWER_BAR)
+                draw.rectangle((151, 3, 151 + int(62 * self.power), 8), fill=theme.POWER_BAR)
             if self.can_spin():
                 # 회전 게이지: 가운데가 0, 오른쪽으로 차면 오른쪽으로 휨
-                draw.rectangle((150, 11, 234, 15), outline=theme.GRAY)
+                draw.rectangle((150, 11, 214, 15), outline=theme.GRAY)
                 if self.spin:
-                    end = 192 + int(41 * self.spin)
-                    draw.rectangle((min(192, end), 12, max(192, end), 14), fill=theme.SPIN_BAR)
-                draw.line((192, 10, 192, 16), fill=theme.WHITE)
+                    end = 182 + int(31 * self.spin)
+                    draw.rectangle((min(182, end), 12, max(182, end), 14), fill=theme.SPIN_BAR)
+                draw.line((182, 10, 182, 16), fill=theme.WHITE)
