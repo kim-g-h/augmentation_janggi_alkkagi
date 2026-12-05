@@ -1,5 +1,5 @@
 """가위바위보로 선공 정하기: 초가 먼저 고르고(숨김), 한이 고른 뒤 결과를 2초 보여 줌. 비기면 다시."""
-from src.core.board import CHO, HAN, TEAM_NAME, W
+from src.core.board import CHO, HAN, TEAM_NAME
 from src.scenes import Scene
 from src.ui import draw as ui, theme
 
@@ -44,7 +44,6 @@ class RpsScene(Scene):
                 self.restart()
             else:
                 from src.scenes.augment_scene import next_draft
-                self.match.first = self.result
                 return next_draft(self.match, [(CHO, "증강 선택"), (HAN, "증강 선택")], self.result)
         return None
 

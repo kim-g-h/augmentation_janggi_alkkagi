@@ -1,4 +1,4 @@
-"""한 판의 공유 상태: 말, 차례, 선공, 팀별 증강, 알림. 장면들이 같이 쓴다."""
+"""한 판의 공유 상태: 말, 차례, 팀별 증강, 지속 효과, 알림. 장면들이 같이 쓴다."""
 import random
 
 from src.core.board import CHO, HAN, OX, OY, GAP, W, H, initial_board
@@ -15,7 +15,6 @@ class Match:
         self.pieces = [Piece(OX + x * GAP, OY + y * GAP, team, kind)
                        for (x, y), (team, kind) in initial_board().items()]
         self.turn = CHO
-        self.first = None                    # 가위바위보로 정한 선공
         self.owned = {CHO: [], HAN: []}      # 팀별로 고른 증강 id
         self.hand = {CHO: [], HAN: []}       # 아직 안 쓴 사용형 증강
         self.turn_count = 0                  # 끝난 턴 수
