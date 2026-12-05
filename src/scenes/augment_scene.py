@@ -1,19 +1,38 @@
 """증강 고르기·사용하기.
-- 뽑기(mode="draft"): 랜덤 몇 개 중 하나 (반드시 고름). 시작 때는 초 → 한, 보너스는 당한 팀 하나.
+- 뽑기(mode="draft"): 랜덤 몇 개 중 하나 (반드시 고름). 시작 때와 중간 증강은 초 → 한, 보너스는 당한 팀 하나.
+  queue에 남은 (팀, 제목)이 있으면 이어서 고르고, 다 고르면 next_turn 팀 차례로 게임을 이어 간다.
   고르자마자 적용(instant)이거나, 사용형(active)이면 보유 목록(match.hand)에 넣어 둔다.
 - 사용(mode="use"): 내 턴 말 고르기 단계에서 #5 → 보유한 사용형 증강 중 하나를 쓴다 (한 턴에 1개).
   #6이면 안 쓰고 돌아감.
 고른 증강이 말을 골라야 하면(말 합치기 등) 이어서 조이스틱으로 내 말을 고른다."""
 from src.augments import draw_options
-from src.core.board import CHO, HAN, TEAM_NAME, H
+from src.core.board import TEAM_NAME, H
 from src.scenes import Scene
 from src.ui import draw as ui, theme
 
 
+def next_draft(match, queue, next_turn):
+    """queue [(팀, 제목), ...]에서 고를 증강이 남아 있는 첫 뽑기 장면.
+    다 가져서 고를 게 없는 팀은 건너뛰고, 남은 뽑기가 없으면 next_turn 팀 차례로 게임"""
+    from src.scenes.play_scene import PlayScene
+    queue = list(queue)
+    while queue:
+        (team, title), queue = queue[0], queue[1:]
+        scene = AugmentScene(match, team, title=title, queue=queue, next_turn=next_turn)
+        if scene.options:
+            return scene
+    match.turn = next_turn
+    return PlayScene(match)
+
+
 class AugmentScene(Scene):
-    def __init__(self, match, team, bonus=False, mode="draft", resume=None):
-        self.match, self.team, self.bonus = match, team, bonus
+    def __init__(self, match, team, mode="draft", resume=None,
+                 title="증강 선택", queue=(), next_turn=None):
+        self.match, self.team = match, team
         self.mode = mode
+        self.title = title           # 뽑기 화면 제목: 증강 선택 / 보너스 증강 / 중간 증강
+        self.queue = list(queue)     # 이어서 고를 [(팀, 제목), ...]
+        self.next_turn = next_turn   # 다 고른 뒤 차례인 팀
         self.resume = resume     # 사용 모드: 끝나면 돌아갈 게임 장면
         if mode == "use":
             self.options = match.usable_hand(team)
@@ -69,9 +88,7 @@ class AugmentScene(Scene):
         return None
 
     def finish(self, used=None):
-        """사용 모드면 게임으로 돌아감. 뽑기 모드면 보너스는 그 팀 차례로,
-        시작 때면 한이 고르거나 선공부터 게임 시작"""
-        from src.scenes.play_scene import PlayScene
+        """사용 모드면 게임으로 돌아감. 뽑기 모드면 다음 팀이 고르거나, 다 골랐으면 next_turn 팀 차례로"""
         m = self.match
         if self.mode == "use":
             m.hand[self.team].remove(used)
@@ -79,13 +96,7 @@ class AugmentScene(Scene):
             if not self.resume.sel.alive:                # 고르던 말이 합쳐져 사라졌으면
                 self.resume.sel = m.first_piece(self.team)
             return self.resume
-        if self.bonus:
-            m.turn = self.team
-            return PlayScene(m)
-        if self.team == CHO:
-            return AugmentScene(m, HAN)
-        m.turn = m.first
-        return PlayScene(m)
+        return next_draft(m, self.queue, self.next_turn)
 
     def draw(self, img, draw, now):
         big, small = ui.big_font(), ui.hud_font()
@@ -99,7 +110,7 @@ class AugmentScene(Scene):
             if use:
                 title = f"{TEAM_NAME[self.team]} 보유 증강"
             else:
-                title = f"{TEAM_NAME[self.team]} {'보너스 증강' if self.bonus else '증강 선택'}"
+                title = f"{TEAM_NAME[self.team]} {self.title}"
             ui.center_text(draw, top + 16, title, big, ink)
             for i, aug in enumerate(self.options):
                 y0 = top + 32 + i * 38

@@ -38,12 +38,13 @@ def board_image():
 
 
 def draw_piece(img, p):
+    g = p.ghost                                   # 유령 상태면 반투명
     if len(p.parts) == 1:
-        assets.paste_center(img, assets.sprite(p.team, p.kind, r=p.r), p.x, p.y)   # 실제 크기(p.r)대로
+        assets.paste_center(img, assets.sprite(p.team, p.kind, r=p.r, ghost=g), p.x, p.y)   # 실제 크기(p.r)대로
         return
     # 합친 말: 아래 말을 살짝 아래로 비켜서 받침처럼 깔고, 위 말을 올림
-    assets.paste_center(img, assets.sprite(p.team, p.parts[0], base=True, r=p.r), p.x, p.y + 3)
-    assets.paste_center(img, assets.sprite(p.team, p.parts[-1]), p.x, p.y - 1)
+    assets.paste_center(img, assets.sprite(p.team, p.parts[0], base=True, r=p.r, ghost=g), p.x, p.y + 3)
+    assets.paste_center(img, assets.sprite(p.team, p.parts[-1], ghost=g), p.x, p.y - 1)
 
 
 def draw_world(img, draw, match):
@@ -60,6 +61,29 @@ def ring(draw, p, color):
 
 def hud(draw, text, fill, x=4):
     draw.text((x, 1), text, font=hud_font(), fill=fill)
+
+
+def crown(draw, x, y, on):
+    """작은 왕관 (가로 9, 세로 9). on이면 노랑, 아니면 회색"""
+    pts = [(x, y + 8), (x, y + 2), (x + 2, y + 5), (x + 4, y), (x + 6, y + 5), (x + 8, y + 2), (x + 8, y + 8)]
+    draw.polygon(pts, fill=theme.CROWN_ON if on else theme.CROWN_OFF)
+
+
+def score(draw, match, x=88):
+    """화면 위 남은 말 개수 '초:한'. 팀 색 숫자 앞에 왕관 (왕이 살아 있어 파워 보너스가 켜져 있으면 노랑)"""
+    from src.core.board import CHO, HAN
+    from src.physics import king_teams
+    kings = king_teams([p for p in match.pieces if p.alive])
+    font = hud_font()
+    for team in (CHO, HAN):
+        crown(draw, x, 3, team in kings)
+        x += 10
+        text = str(match.count(team))
+        draw.text((x, 1), text, font=font, fill=theme.HUD_INK[team])
+        x += int(font.getlength(text))
+        if team == CHO:
+            draw.text((x, 1), ":", font=font, fill=theme.WHITE)
+            x += int(font.getlength(":"))
 
 
 def panel(draw, box):

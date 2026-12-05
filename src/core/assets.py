@@ -61,7 +61,7 @@ def _drawn(team, kind, base, r):
     return img
 
 
-def sprite(team, kind, base=False, r=None):
+def sprite(team, kind, base=False, r=None, ghost=False):
     ##말 그림 (RGBA, 가운데가 말의 중심).
     ##r을 주면 그 크기로 (부동의 큰 말처럼 balance.json과 다른 크기), 없으면 종류별 기본 크기
     normal = piece_stats(kind)["radius"]
@@ -77,7 +77,14 @@ def sprite(team, kind, base=False, r=None):
             k = r / normal
             size = (max(1, round(png.width * k)), max(1, round(png.height * k)))
             _sprites[key] = png.resize(size, Image.LANCZOS)
-    return _sprites[key]
+    if not ghost:
+        return _sprites[key]
+    gkey = key + ("ghost",)                      # 유령: 같은 그림을 반투명하게 (한 번만 만들어 둠)
+    if gkey not in _sprites:
+        img = _sprites[key].copy()
+        img.putalpha(img.getchannel("A").point(lambda v: int(v * theme.GHOST_ALPHA)))
+        _sprites[gkey] = img
+    return _sprites[gkey]
 
 
 def paste_center(canvas, img, x, y):

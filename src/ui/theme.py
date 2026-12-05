@@ -21,6 +21,10 @@ SELECT_RING = (255, 200, 0)
 FIRST_PICK_RING = (0, 220, 255)
 AIM_LINE = (40, 90, 255)
 POWER_BAR = (255, 90, 60)
+SPIN_BAR = (80, 200, 255)         # 변화구 회전 게이지
+CROWN_ON = (255, 220, 0)          # 화면 위 왕관: 왕이 살아 있음 (파워 보너스 켜짐)
+CROWN_OFF = (90, 90, 90)          # 왕이 떨어짐
+GHOST_ALPHA = 0.45                # 유령 상태인 말의 불투명도 (0 투명 ~ 1 그대로)
 
 HUD_SIZE = 13
 BIG_SIZE = 16

@@ -7,7 +7,9 @@ class Piece:
         self.team = team
         self.set_kind(kind)
         self.res = 1.0                        # 맞을 때 무게 배율 (전체 저항성+)
+        self.ghost = False                    # True면 같은 팀 말과 부딪히지 않고 통과 (유령)
         self.vx = self.vy = 0.0
+        self.w = 0.0                          # 회전 (-1 ~ 1). +면 진행 방향이 오른쪽으로 휨 (변화구)
         self.alive = True
 
     def set_kind(self, kind):

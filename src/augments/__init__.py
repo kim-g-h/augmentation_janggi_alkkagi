@@ -29,8 +29,9 @@ BY_ID = {a.id: a for a in AUGMENTS}
 
 
 def draw_options(match, team):
-    """이 팀이 고를 수 있는 증강 중 랜덤으로 몇 개 (개수는 balance.json의 rules.aug_choices)"""
-    usable = [a for a in AUGMENTS if a.can_offer(match, team)]
+    """이 팀이 고를 수 있는 증강 중 랜덤으로 몇 개 (개수는 balance.json의 rules.aug_choices).
+    한 팀이 이미 고른 증강은 다시 나오지 않음 (사용형은 써서 없어져도 마찬가지)"""
+    usable = [a for a in AUGMENTS if a.id not in match.owned[team] and a.can_offer(match, team)]
     return match.rng.sample(usable, min(BALANCE["rules"]["aug_choices"], len(usable)))
 
 

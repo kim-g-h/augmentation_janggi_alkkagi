@@ -1,4 +1,4 @@
-"""파워+: 내 말 전체가 부딪힌 상대를 mult배 세게 민다 (여러 번 받으면 겹침)"""
+"""파워+: 내 말 전체가 부딪힌 상대를 mult배 세게 민다"""
 from src.augments.base import Augment
 
 

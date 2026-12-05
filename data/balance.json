@@ -9,16 +9,21 @@
     "max_speed": 8.0,
     "min_power": 0.15,
     "charge_step": 0.02,
-    "aim_step": 2.0
+    "aim_step": 2.0,
+    "spin_step": 0.04
   },
   "physics": {
     "bounce": 0.9,
     "stop": 0.05,
-    "max_move": 4.0
+    "max_move": 4.0,
+    "curve": 0.03,
+    "spin_decay": 0.97
   },
   "rules": {
     "aug_choices": 3,
-    "bonus_kills": 4
+    "bonus_kills": 4,
+    "mid_aug_rounds": 4,
+    "king_power": 1.05
   },
   "input": {
     "repeat_delay": 0.30,

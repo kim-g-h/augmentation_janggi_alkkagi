@@ -22,6 +22,7 @@ class Allforone(Augment):
         x,y = king_spot(team)
         big = Piece(x, y, team, KING)
         big.m = sum(p.m for p in mine)
+        big.r = self.params["radius"]
         match.pieces.append(big)
 
         def scatter(m):

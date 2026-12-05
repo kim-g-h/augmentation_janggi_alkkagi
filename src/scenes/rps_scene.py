@@ -43,9 +43,9 @@ class RpsScene(Scene):
             if self.result is None:
                 self.restart()
             else:
-                from src.scenes.augment_scene import AugmentScene
+                from src.scenes.augment_scene import next_draft
                 self.match.first = self.result
-                return AugmentScene(self.match, CHO)
+                return next_draft(self.match, [(CHO, "증강 선택"), (HAN, "증강 선택")], self.result)
         return None
 
     def draw(self, img, draw, now):
